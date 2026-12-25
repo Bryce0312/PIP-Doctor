@@ -11,7 +11,7 @@
 | POST /brief | span 取 now、day、week 或 long。now 可带 id、rev 锚定记录。sample 为 true 时只用合成时间线。generate 为 true 时尝试本机推理。返回覆盖天数、精力序列、事实、摘要引用、问题、引擎和模式，至多六条近期记录，不保存回顾 |
 | POST /preview | kind、data，返回标题、安全提示和食物分类。无保存动作 |
 | POST /confirm | kind、data、at、confirmed、remind、source。视频来源为 clip，非短测可填 data.energy 为偏低、一般、充沛之一。修订需提供 id、rev。signal 需 device 标识。返回 event 及普通提醒间隔 |
-| POST /feedback | id、rev、rating，取 helpful、later 或 skip。可附 outcome、portion、relation 或 status |
+| POST /feedback | id、rev、rating。用 update 只补充信息，不评价时机。用 helpful、later 或 skip 表示有帮助、希望晚点或跳过。可附 outcome、portion、relation 或 status |
 | POST /remove | id、rev。单条永久删除，包括其回访和偏好影响 |
 | POST /ask | q 短句，最多五条精简证据 |
 | POST /replay | scene 取 quiet、noisy 或 usual。可附 rating。十条虚拟历史加一次模拟，不写库 |
@@ -22,7 +22,7 @@
 以下命令使用本机安装，不需要接入云端模型或真实医疗设备。测试使用临时数据库。benchmark 会加载视觉模型，建议不要与页面大模型识别并行，避免显存竞争。
 
 ```powershell
-$py = Join-Path $HOME '.conda\envs\DeepSeek-OCR\python.exe'
+$py = if ($env:GLASS_PYTHON) { $env:GLASS_PYTHON } else { '.\.venv\Scripts\python.exe' }
 & $py -B -m unittest discover -s tests -v
 & $py -B simulator.py
 & $py -B examples\benchmark.py

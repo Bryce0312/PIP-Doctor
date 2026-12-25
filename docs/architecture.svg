@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 850" width="960" height="850" role="img" aria-labelledby="title desc">
+  <title id="title">Pip Doctor 的本机数据流</title>
+  <desc id="desc">照片、视频选帧或眼镜模拟样图交给本机识别。用户核对候选或手填后写入独立的 SQLite 日记。按需从已确认记录检索、生成回顾或安排回访。回访补充原记录，评价调节下次提醒时间。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" stroke="#326351" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text {font-family: 'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:#173d30}
+      .head {font-weight:650;font-size:25px}
+      .label {font-size:19px;fill:#455f53}
+      .route {font:16px 'Consolas','SFMono-Regular',monospace;fill:#386854}
+      .box {fill:#fffefa;stroke:#cbd8cc;stroke-width:1.5}
+      .flow {stroke:#326351;stroke-width:2.3;fill:none;marker-end:url(#arrow);stroke-linejoin:round;stroke-linecap:round}
+      .icon {stroke:#245b49;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;fill:none}
+    </style>
+  </defs>
+  <rect width="960" height="850" rx="26" fill="#f8f8f1"/>
+  <g transform="translate(35 21) scale(.85)">
+    <path d="M29 18C26 6 14 1 11 4c1 10 9 15 18 14Z" fill="#97bd58"/>
+    <path d="M29 18C29 4 39 0 48 2c0 9-9 16-19 16Z" fill="#286243"/>
+    <g stroke="#173e2b" stroke-width="3.6" fill="none"><circle cx="15" cy="31" r="11.5"/><circle cx="43" cy="31" r="11.5"/><path d="M26 30q3-3 6 0M16 29v4m25-4v4" stroke-linecap="round"/></g>
+  </g>
+  <text x="98" y="53" font-family="Georgia,serif" font-size="30" font-weight="bold" style="font-family:Georgia,serif">Pip Doctor</text>
+  <text x="922" y="51" text-anchor="end" class="label">本机架构　/　浏览器与 FastAPI 同源通信</text>
+
+  <g class="box">
+    <rect x="36" y="88" width="427" height="104" rx="19"/>
+    <rect x="497" y="88" width="427" height="104" rx="19" fill="#edf3e6"/>
+    <rect x="36" y="242" width="888" height="104" rx="19"/>
+    <rect x="36" y="396" width="548" height="104" rx="19" fill="#eff6df"/>
+    <rect x="648" y="396" width="276" height="104" rx="19" stroke-dasharray="6 5"/>
+    <rect x="648" y="550" width="276" height="104" rx="19"/>
+    <rect x="36" y="704" width="548" height="110" rx="19"/>
+    <rect x="648" y="704" width="276" height="110" rx="19"/>
+  </g>
+  <rect x="36" y="550" width="548" height="104" rx="19" fill="#1d5542"/>
+  <g class="flow">
+    <path d="M250 192v43"/><path d="M710 192v43"/>
+    <path d="M310 346v43"/>
+    <path d="M786 346v43" stroke-dasharray="4 6"/>
+    <path d="M648 448H591" stroke-dasharray="4 6"/>
+    <path d="M310 500v43"/>
+    <path d="M310 654v43"/>
+    <path d="M584 580h57"/>
+    <path d="M648 625H591"/>
+    <path d="M786 654v43"/>
+  </g>
+  <g class="icon">
+    <g transform="translate(62 119)"><rect x="0" y="0" width="31" height="44" rx="7"/><path d="M11 5h9m-9 34h9"/><circle cx="15.5" cy="21" r="7" fill="#dce990"/></g>
+    <g transform="translate(521 120)"><path d="M0 20 6 7h8m30 13L38 7h-8M19 23q3-4 6 0"/><circle cx="10" cy="25" r="9"/><circle cx="34" cy="25" r="9"/></g>
+    <g transform="translate(60 272)"><path d="M1 13V3h11m17 0h11v10M1 31v10h11m17 0h11V31M0 22h41"/><path d="M10 15h21m-21 14h15" stroke="#729943"/></g>
+    <g transform="translate(60 428)"><circle cx="20" cy="20" r="19" fill="#dce989"/><path d="m11 20 6 6 13-13"/></g>
+    <g transform="translate(61 581)" stroke="#dff181"><ellipse cx="19" cy="7" rx="18" ry="7"/><path d="M1 7v27c0 10 36 10 36 0V7M1 21c0 10 36 10 36 0"/></g>
+    <g transform="translate(61 737)"><path d="M1 2v40h40M7 30l10-13 10 7 13-18"/><circle cx="17" cy="17" r="3.5" fill="#dce989"/><circle cx="27" cy="24" r="3.5" fill="#dce989"/></g>
+  </g>
+  <g class="head">
+    <text x="117" y="131">浏览器输入</text>
+    <text x="585" y="131">眼镜回放</text>
+    <text x="121" y="284">本机识别</text>
+    <text x="121" y="438">用户核对或手动录入</text>
+    <text x="670" y="438">稍后核对</text>
+    <text x="121" y="592" style="fill:#fffefa">SQLite · 已确认记录</text>
+    <text x="670" y="592">可选回访</text>
+    <text x="121" y="748">检索与回顾</text>
+    <text x="670" y="748">下次提醒</text>
+  </g>
+  <g class="label">
+    <text x="117" y="165">拍照、选图或从短片选一帧</text>
+    <text x="585" y="165">模拟回传，仅使用内置样图</text>
+    <text x="121" y="319">RapidOCR 读表与包装文字，七段码辅助读数，Qwen3-VL 提取食物候选</text>
+    <text x="121" y="473">检查读数、单位、发生时间和实际情况</text>
+    <text x="670" y="473">仅示例库，保留 24 小时</text>
+    <text x="121" y="627" style="fill:#e7f0e8">个人、演练、示例日记各用一个数据库</text>
+    <text x="670" y="627">回答补回原记录</text>
+    <text x="121" y="784">按时间筛选，先算统计，再由模型选重点</text>
+    <text x="670" y="784">按同类反馈调整间隔</text>
+  </g>
+  <g class="route" text-anchor="end">
+    <text x="900" y="282">/api/photo</text>
+    <text x="559" y="436">/api/confirm</text>
+    <text x="900" y="590" style="font-size:15px">/api/feedback</text>
+    <text x="559" y="746">/api/ask  ·  /api/brief</text>
+  </g>
+</svg>
