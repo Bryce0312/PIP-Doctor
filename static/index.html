@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pip Doctor · Your AI health companion</title><meta name="theme-color" content="#fbfaf6">
+<link rel="preload" as="image" href="/static/pip-stroll.png">
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/clips.css">
+<link rel="stylesheet" href="/static/home.css">
+<link rel="stylesheet" href="/static/brief.css">
+<link rel="stylesheet" href="/static/rhythm.css">
+<link rel="stylesheet" href="/static/entry.css">
+<link rel="stylesheet" href="/static/tour.css">
+<link rel="stylesheet" href="/static/companion.css">
+<link rel="stylesheet" href="/static/lens.css">
+<link rel="stylesheet" href="/static/recall.css">
+<link rel="stylesheet" href="/static/meters.css">
+<link rel="stylesheet" href="/static/motion.css">
+<script defer src="/static/locale.js"></script>
+<script defer src="/static/clips.js"></script>
+<script defer src="/static/meters.js"></script>
+<script defer src="/static/brief.js"></script>
+<script defer src="/static/journal.js"></script>
+<script defer src="/static/app.js"></script>
+<script defer src="/static/home.js"></script>
+<script defer src="/static/lens.js"></script>
+<script defer src="/static/companion.js"></script>
+<script defer src="/static/tour.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#today" aria-label="Pip Doctor home"><img src="/static/mark.svg" alt="" width="53" height="48"><span lang="en">Pip Doctor</span></a>
+<nav aria-label="Main">
+<button id="home" data-page="today" aria-current="page" data-zh="今天">Today</button>
+<button id="memory" data-page="history" data-zh="日记">Journal</button>
+<button id="review" data-page="brief" data-zh="回顾">Insights</button>
+</nav>
+<div class="account">
+<button id="language" lang="zh-CN" title="切换语言">中文</button>
+<button id="bell" aria-label="Reminders" title="Reminders"><span data-i="bell"></span><i hidden id="dot"></i></button>
+<button data-page="profile" id="account" aria-label="Your profile" title="Your profile">
+<svg aria-hidden="true" viewBox="0 0 44 44" width="41" height="41"><circle cx="22" cy="22" r="22" fill="#e6ebcb"/><path d="M8 39Q11 30 18 30h8q8 0 10 9q-13 10-28 0Z" fill="#2e684e"/><path d="M18 27h8v6q-4 4-8 0Z" fill="#d08852"/><path d="M11 19Q9 9 23 10q12 1 10 11q-1 10-11 10Q11 30 11 19" fill="#f5bd83"/><path d="M10 22Q4 17 10 12q-1-6 7-6 5-5 11 0 9-1 7 9l-2 6-3-6q-10 2-13-3-1 6-5 6v5Z" fill="#22382c"/><g fill="none" stroke="#24332a" stroke-linecap="round"><path stroke-width="2.15" d="M18 20v1.6m10-1.6v1.6"/><path stroke-width="1.5" d="M20 25q3 3.5 6 0"/></g></svg>
+</button>
+</div></div></header>
+<main class="wrap">
+<aside id="showcaseBar" hidden>
+ <div><span data-i="book"></span><b data-zh="示例日记">Sample journal</b><span data-zh="虚构数据，与个人日记隔离">Fictional data, separate from your journal</span></div>
+ <a href="/#today" data-zh="退出演示">Exit demo</a>
+</aside>
+<div id="demobar" hidden><span data-zh="演练空间，只保存示例记录。回访间隔为 8 秒。">Practice journal · Separate from your personal entries. Follow-ups in 8 seconds.</span><button id="back" data-zh="返回个人日记">Exit practice</button></div>
+<section id="today" aria-label="Today">
+<div class="hello">
+<div class="helloText">
+<div class="date"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#b06a12" stroke-linecap="round" stroke-width="1.65"><circle cx="12" cy="12" r="5" fill="#ffcd59" stroke="none"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg><time id="date"></time></div>
+<h1><span id="greet"></span><span class="fullstop">.</span></h1>
+<div id="arrivalCount" hidden></div>
+<div class="heroAct">
+<button id="lensStart" hidden aria-haspopup="dialog"><span data-i="glasses"></span><span data-zh="模拟眼镜回传">Replay capture</span></button>
+<button class="startLog" id="logOpen" aria-haspopup="dialog"><span data-i="plus"></span><span data-zh="记一笔">Add entry</span></button>
+<button id="upload" aria-haspopup="dialog"><span data-i="camera"></span><span data-zh="拍照识别">Scan</span></button>
+</div><div id="tourAnchor" hidden></div>
+<a id="toShowcase" href="/?showcase=1#today"><span data-i="book"></span><span data-zh="查看 90 天示例日记">Explore a 90-day sample journal</span><span data-i="right"></span></a>
+</div>
+<img class="stroll" src="/static/pip-stroll.png" alt="" width="1774" height="887" fetchpriority="high">
+</div>
+<div class="diarySpread">
+<section class="daybook" aria-labelledby="dayTitle">
+<div class="line calendarLine"><h2 id="dayTitle">Today’s entries</h2>
+<div class="jump"><button id="goToday" hidden data-zh="今天">Today</button><button id="prevWeek" aria-label="Previous week"><span data-i="left"></span></button>
+<label id="month"><span id="monthText"></span><span data-i="down"></span><input id="pickDay" type="date" aria-label="Choose date"></label>
+<button id="nextWeek" aria-label="Next week"><span data-i="right"></span></button></div></div>
+<div id="week" role="group" aria-label="Choose day"></div>
+<section id="reviewQueue" hidden></section>
+<div id="follow" hidden><img src="/static/pip.svg" alt="" width="34" height="34"><div id="task"></div></div>
+<div id="dayRows" aria-live="polite"></div>
+</section>
+<section class="energyBox">
+<section id="fromLens" hidden>
+ <div class="line"><h2 data-zh="影像日记">Photo journal</h2><span data-i="camera"></span></div>
+ <div id="filmstrip"></div>
+</section>
+<h2 data-zh="现在精力如何？">How’s your energy?</h2>
+<div id="moods" role="group" aria-label="Energy check-in"></div>
+<button id="testLink"><span data-i="signal"></span><span data-zh="做个状态短测">Try a reaction test</span><span data-i="right"></span></button>
+</section></div>
+</section>
+<section class="paper" id="brief" hidden aria-labelledby="briefTitle">
+<div class="line"><h2 id="briefTitle">近况回顾</h2><button id="briefSample">看看示例</button></div>
+<div id="periods" role="group" aria-label="回顾范围"><button data-range="now">本次</button><button data-range="day" aria-pressed="true">日况</button><button data-range="week">周况</button><button data-range="long">长期 · 90 天</button></div>
+<div id="briefBody"></div>
+<div class="briefFoot"><span id="briefState" role="status"></span><button id="briefWrite" hidden>整理回顾</button></div>
+<small>每天取最后一次精力自评，空白日期不参与比较。</small>
+</section>
+<section class="paper history" id="history" hidden>
+<div class="line"><h2>健康记录 <span id="count"></span></h2><button id="export"><span data-i="download"></span>导出 JSON</button></div>
+<form id="search"><span data-i="search"></span><input id="q" aria-label="查询个人记录" placeholder="搜索血糖、用药，或问问今天吃了什么" maxlength="90"><button>搜索</button><button type="button" id="resetQ" hidden>返回</button></form>
+<div id="askPip"></div>
+<div id="answer" aria-live="polite"></div><div id="rows"></div><div id="pager"></div></section>
+
+<section class="paper" id="profile" hidden aria-label="我的与设置">
+<div class="line"><h2>我的日记</h2><div id="spaces"><button id="personal" class="selected">个人</button><button id="demo">演练</button><button id="showcase" data-zh="示例日记">Sample journal</button></div></div>
+<p class="quiet" id="spaceText"></p>
+<h3>我的提醒</h3>
+<p id="pending"></p><div id="prefs"></div>
+<small>提醒只在网页打开时显示。关闭后，下次打开可查待办。</small>
+<h3>Pip Doctor 如何帮我记录</h3>
+<p>Pip 是你的 AI 健康管家。照片或视频选帧先在本机识别，确认后才记入日记。Pip 根据你的记录整理变化和回访问题，不能诊断或开药。</p>
+<details><summary>识别、记忆与回访规则</summary><p id="connection">正在连接本机</p>
+<p>仪表和药盒先用 RapidOCR 识别，Qwen3-VL 2B 协助读表、辨认餐食和整理回顾。短片最多 60 秒、80 MB，只识别选中画面，不分析音轨。实际摄入、服用情况和精力都由你确认。</p>
+<p>本次反馈对照当天、此前 7 天及更早 83 天。周况比较相邻两周，长期比较两段 90 天。模型忙时会保留统计结果。搜索按日期、类别或文字匹配，最多列出 5 条。</p>
+<p>同一类最近 8 次回访中，每多一次「下次晚点」相较「有帮助」，以后的回访推迟 10 分钟，最长 120 分钟。评价不用于训练模型。</p></details>
+<div class="actions"><button class="outline" id="restartTour">重看引导</button><button id="showSamples" class="outline">体验样图和短片</button><button id="replay" class="outline"><span data-i="glasses"></span>模拟眼镜回访</button></div>
+<h3>数据保存在这台电脑上</h3><p>日记使用本机未加密的 SQLite 文件保存。原片不会保存。个人日记、演练和之前的版本分别存放。可在「健康记录」修订、删除或导出。</p>
+</section>
+<footer><div id="safety">若突发言语不清、单侧无力、胸痛、气促或意识异常，请立即联系当地急救，不要等待应用或复测。</div><button id="about">方法与来源</button></footer>
+</main>
+<dialog id="addMenu" aria-labelledby="chooseTitle">
+<div class="line"><h2 id="chooseTitle"></h2><button id="closeLog" aria-label="Close">×</button></div>
+<div id="shortcuts">
+<button data-add="meal"><span class="glyph"></span><span data-zh="饮食">Meal</span></button>
+<button data-add="glucose"><span class="glyph"></span><span data-zh="血糖">Glucose</span></button>
+<button data-add="bp"><span class="glyph"></span><span data-zh="血压">Blood pressure</span></button>
+<button data-add="med"><span class="glyph"></span><span data-zh="用药">Medication</span></button>
+<button data-add="note"><span class="glyph"></span><span data-zh="随记">Note</span></button>
+<button id="self"><span class="glyph"></span><span data-zh="状态短测">Reaction test</span></button>
+</div>
+<button id="example"><span data-i="play"></span><span data-zh="试试示例照片和视频">Try a sample photo or video</span><span data-i="right"></span></button>
+</dialog>
+<dialog id="editor" aria-labelledby="headline">
+<div class="line"><h2 id="headline">添加记录</h2><button id="otherKind" aria-controls="kinds" aria-expanded="false"><span data-zh="切换">Change</span><span data-i="down"></span></button><button id="editorClose" aria-label="关闭记录窗口">×</button></div>
+<div id="kinds"></div>
+<div id="draftInfo" hidden></div>
+<form id="entry" autocomplete="off">
+<div class="split">
+<div id="visual">
+<div class="drop" id="drop">
+<input type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,.mov,.m4v" id="file" hidden>
+<button id="pick" type="button"><span data-i="camera"></span><strong>上传照片或短片</strong><small>点选或拖入 · 视频限 60 秒 · 仅在本机处理</small></button>
+<div id="imageArea" hidden><canvas id="photo" aria-label="待核对照片"></canvas></div>
+</div>
+<button id="snapPhoto" type="button"><span data-i="camera"></span><span data-zh="打开相机">Take a photo</span></button>
+<input type="file" hidden accept="image/*" capture="environment" id="devicePhoto">
+<div id="clipStrip" hidden></div>
+<div id="controls" hidden><button type="button" id="rotate">旋转</button><button type="button" id="reread">重读</button><button type="button" id="replace">更换</button><button type="button" id="clear">移除</button></div>
+<div id="crop" hidden><select id="field" aria-label="要识别的数字行"></select><button id="frame" type="button">框数字</button></div>
+<div id="hint"></div><div id="evidence" aria-live="polite"></div>
+</div>
+<div class="inputs">
+<div id="fields"></div>
+<label>记录时间 <small>香港时间</small><input required type="datetime-local" id="at"></label>
+<label>此刻精力 <small>可选 · 按发生时的感受</small><select name="energy" id="energy"><option value="">不填</option><option value="偏低">偏低</option><option value="一般">一般</option><option value="充沛">充沛</option></select></label>
+</div></div>
+<div id="preview" aria-live="polite"></div>
+<div class="checks">
+<label><input type="checkbox" id="mine" required><span id="mineTitle">已核对为本人的记录，数值与时间无误</span></label>
+<label><input type="checkbox" id="remind" checked>稍后回访<span id="interval"></span></label></div>
+<div class="submit"><span id="source">手动记录</span><button type="button" id="cancelEdit" hidden>取消修订</button><button class="primary" id="save">保存记录 <span data-i="check"></span></button></div>
+</form>
+<div id="editorError" role="alert"></div>
+</dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="line"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="inside"></div><p class="urgent" id="modalSafety">如突发言语不清、单侧无力、胸痛、气促或意识异常，立即联系当地急救，不要等待。</p></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>

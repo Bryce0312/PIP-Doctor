@@ -1,0 +1,40 @@
+/* Keep the hit area and text contrast stable as the selected day changes. */
+#week button { transition: none }
+#week button:not(:disabled):active { transform: none }
+
+/* Keep focus visible against both the dark actions and the light page. */
+:is(#filmstrip, #lensReplay, #modal, #follow, .heroAct, #showcaseBar, #spaces)
+  :is(button, a):focus-visible,
+#toShowcase:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+@media (forced-colors: active) {
+  :is(#filmstrip, #lensReplay, #modal, #follow, .heroAct, #showcaseBar, #spaces)
+    :is(button, a):focus-visible,
+  #toShowcase:focus-visible { outline-color: Highlight }
+}
+
+/* Never animate a list, a page or a control whose children refresh in place. */
+@media (prefers-reduced-motion: no-preference) {
+  #week button b { transition: transform 120ms ease-out }
+  #week button[aria-pressed="true"] b { transform: scale(1.07) }
+
+  /* The photo settles within its own bounds. The reading stays still. */
+  #modal[open] .sourceFrame img,
+  #lensReplay[open] .lensView img { animation: pipPhoto 170ms ease-out }
+  @keyframes pipPhoto { from { transform: scale(.98) } }
+
+  /* Echo the chosen face once, without moving the energy controls. */
+  #modal[open] #checkin .chosen > svg { animation: pipChoice 160ms ease-out }
+  @keyframes pipChoice { from { transform: scale(.9) } }
+
+  /* A toast can also be an error. Never imply success with a checkmark. */
+  #toast:not([hidden]) { animation: pipNotice 140ms ease-out }
+  @keyframes pipNotice { from { translate: 0 4px; opacity: .87 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* home.css already disables transitions. Suppress the end-state jumps too. */
+  #shortcuts button:hover .glyph,
+  button:not(:disabled):active { transform: none }
+}

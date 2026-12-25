@@ -1,0 +1,69 @@
+#meterPick:not([hidden]), #meterPlot .meterHead, #meterPlot .meterDates, #meterPlot .meterKey {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+#meterPick:not([hidden]) { margin: -5px 0 14px; border-bottom: 1px solid var(--paper-line) }
+#brief #meterPick button { color: var(--soft-ink); font-size: .92rem; border-bottom: 2px solid transparent; border-radius: 0 }
+#brief #meterPick [aria-pressed=true] { color: var(--fern); font-weight: 650; border-color: currentColor }
+#meterPlot { min-width: 0; font-variant-numeric: tabular-nums }
+#meterPlot .meterHead, #meterPlot .meterDates { justify-content: space-between }
+#meterPlot #meterGroup {
+  margin: 0;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 1rem;
+  background-color: transparent;
+  color: var(--deep);
+  border: 1px solid var(--paper-line);
+  border-radius: 12px;
+}
+#meterPlot #meterScale { padding: 20px 7px 14px 44px; cursor: pointer }
+#meterPlot #meterScale:focus-visible, #meterPlot #meterGroup:focus-visible { outline: 2px solid var(--fern); outline-offset: 2px }
+#meterPlot .meterFrame {
+  position: relative;
+  height: 122px;
+  border-block: 1px solid var(--paper-line);
+}
+#meterPlot :is(.meterTop,.meterBottom), #meterPlot .meterDates, #meterPlot .meterKey { font-size: .8rem; color: var(--soft-ink) }
+#meterPlot :is(.meterTop,.meterBottom) { position: absolute; right: calc(100% + 8px); transform: translateY(-50%) }
+#meterPlot .meterTop { top: 0 }
+#meterPlot .meterBottom { top: 100% }
+#meterPlot .meterDay { position: absolute; width: 0; inset-block: 0 }
+#meterPlot .meterDay i, #meterPlot .meterKey span::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fern);
+}
+#meterPlot .meterDay i { position: absolute; transform: translate(-50%,-50%) }
+#meterPlot .meterDay i+i, #meterPlot .meterKey span+span::before { background: #9a581a; border-radius: 2px }
+#meterPlot .meterDay.chosenReading { z-index: 1 }
+#meterPlot.dense .meterDay:not(.chosenReading) i { width:5px; height:5px }
+#meterPlot .chosenReading::before {
+  content:""; position:absolute; inset-block:0; border-left:1px dashed #a1ae9d; left:-.5px;
+}
+#meterPlot .chosenReading i { outline: 2px solid #203a2d; outline-offset: 2px; box-shadow: 0 0 0 2px var(--sheet) }
+#meterPlot .meterDates { margin: 0 0 10px 36px }
+#meterPlot .meterKey { margin: 10px 0 }
+#meterPlot .meterKey span { display: inline-flex; align-items: center; gap: 6px }
+#meterPlot #meterReading { min-width: 0; overflow-wrap: anywhere }
+#meterPlot #meterReading strong, #meterPlot #meterReading small { display: block }
+#meterPlot #meterReading strong { font-size: 1.05rem }
+#meterPlot #meterOpen { font-size: .9rem }
+#meterPlot #meterChart > small { display: block; margin-top: 8px }
+@container energy (max-width: 360px) {
+  #meterPlot.dense .meterDay:not(.chosenReading) i { width:4px; height:4px }
+  #meterPick:not([hidden]) { gap: 4px 12px }
+  #brief #meterPick button { font-size: .84rem }
+  #meterPlot .meterHead { gap: 6px }
+}
+@media (forced-colors:active) {
+  #meterPlot .meterDay i, #meterPlot .meterKey span::before { background: CanvasText; forced-color-adjust: none }
+  #meterPlot .chosenReading i { outline-color: Highlight }
+}

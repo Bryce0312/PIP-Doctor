@@ -1,0 +1,113 @@
+#showcaseBar,#showcaseBar>div,#toShowcase,#lensStart,#arrivalCount{display:flex;align-items:center}
+#showcaseBar{justify-content:space-between;gap:16px;color:#33533f;background:#ecf1df;border-radius:15px;font-size:14px;padding:3px 17px}
+#showcaseBar>div{gap:11px;min-width:0}
+#showcaseBar a{font-weight:600;display:inline-flex;align-items:center;min-height:42px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#showcaseBar .icon,#lensStart .icon,#toShowcase [data-i=glasses] .icon,#fromLens .line .icon{width:24px;height:24px}
+#toShowcase{gap:7px;width:fit-content;margin-top:10px;min-height:44px;text-decoration:none;font-size:14px;font-weight:600}
+#toShowcase:hover{text-decoration:underline}
+#toShowcase [data-i=right] .icon{width:16px;height:16px}
+#arrivalCount{font-size:16px;color:var(--muted);margin-bottom:22px;line-height:1.4}
+.isStory .hello{margin:24px 0 28px;grid-template-columns:minmax(0,1fr) 42%}
+.isStory .helloText{width:100%;max-width:100%}
+.isStory h1{font-size:clamp(36px,4.3vw,66px);margin:9px 0 10px}
+#lensStart{background:var(--brand);color:white;gap:9px;border-radius:40px;min-height:48px;padding:0 21px;font-size:15px}
+#lensStart:hover{background:#193f31}
+.isStory .startLog,.isStory #upload{background:none;color:#265142;padding:0 12px;font-size:15px;min-height:46px}
+.isStory .startLog{border:1px solid #aab9a7}
+.isStory .heroAct{gap:9px;flex-wrap:wrap}
+.isStory .startLog:hover,.isStory #upload:hover{background:var(--soft)}
+.isStory .diarySpread{padding-top:22px}
+.isStory .dayBeat{padding:15px 0}
+.isStory .beatActions{max-width:242px;justify-content:flex-end}
+.isStory .beatActions:has([data-image]) [data-correct]{display:none}
+#follow{margin:14px 0 6px;font-size:14px;padding:12px 15px;align-items:flex-start}
+#follow>img{margin-top:2px;flex:none}
+#task{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 15px}
+#task button{grid-area:1/2/3;min-height:44px}
+#task b{color:#214d3c;font-size:13px}
+#task>div{font-size:14px;line-height:1.45;color:#3d4e42}
+#fromLens{width:100%;margin-bottom:21px;padding-bottom:23px;border-bottom:1px solid var(--line)}
+#today #fromLens h2{margin:4px 0}
+#fromLens .line{margin-bottom:10px}
+#filmstrip{display:grid;gap:5px}
+#filmstrip button{display:grid;grid-template-columns:82px minmax(0,1fr) 17px;gap:13px;width:100%;align-items:center;padding:6px;text-align:left;border-radius:12px;color:#24392c}
+#filmstrip button:hover{background:#eff2e8}
+#filmstrip img{display:block;width:82px;height:60px;border-radius:10px;object-fit:cover;background:#e7ecde}
+#filmstrip small,#filmstrip strong{display:block}
+#filmstrip strong{font-weight:600;overflow-wrap:anywhere;font-size:16px;line-height:1.4}
+#filmstrip small{font-size:13px;margin-bottom:3px}
+#filmstrip button .icon{width:16px;color:#416852}
+.sourceFrame{margin:16px 0 0}
+.sourceFrame img{width:100%;max-height:40vh;object-fit:contain;display:block;border-radius:15px;background:#edf2e7}
+.sourceFrame figcaption{font-size:14px;margin:12px 0;color:var(--muted)}
+#modal p.sourceFact{font-size:22px;line-height:1.4;overflow-wrap:anywhere;margin:8px 0}
+#showcase.selected{background:white;color:var(--brand)}
+#dayRows .dayBeat:focus{outline:2px solid var(--leaf);outline-offset:3px;border-radius:14px;background:#f1f5e9}
+.replyContext{display:flex;align-items:center;gap:15px;margin:19px 0 8px}
+.replyContext img{width:86px;height:68px;object-fit:contain;background:#eef1e7;border-radius:13px}
+.replyContext strong{display:block;margin-top:3px;font-size:17px;line-height:1.35;font-weight:600}
+#reply details{padding-top:11px}
+#reply summary,#reply .actions button{min-height:44px;line-height:1.35}
+#reply summary{padding:12px 0;font-size:14px;color:var(--leaf);cursor:pointer}
+#reply details small{display:block;margin-top:5px}
+#reply .pickPortion{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+#reply .pickPortion button{padding:0 13px;min-height:44px;border-radius:18px;background:#edf1e5;font-size:14px}
+#reply .pickPortion [aria-pressed=true]{color:white;background:var(--leaf)}
+#reply .actions{gap:8px}
+#reply .actions button:not(.primary){padding-inline:6px}
+#reply .actions button:disabled{opacity:.57}
+@media(max-width:410px){#reply .pickPortion button{font-size:13px;padding-inline:9px}}
+@media(max-width:915px){
+ #showcaseBar{font-size:13px}
+ .isStory .hello{grid-template-columns:minmax(0,1fr) 40%}
+ .isStory .startLog,.isStory #upload,#lensStart{font-size:14px;padding-inline:11px;gap:6px}
+ .isStory .diarySpread{gap:3.5%}
+ #task{display:block}#task button{display:block;min-height:38px;margin:0}
+}
+@media(max-width:760px){
+ #fromLens{margin:14px 0 0;padding-bottom:12px}
+ #today #fromLens h2{font-size:17px}
+ #filmstrip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #filmstrip button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;padding:0;min-width:0}
+ #filmstrip button .icon{display:none}
+ #filmstrip img{object-fit:contain;width:100%;height:clamp(58px,17vw,94px)}
+ #filmstrip small{font-size:12px;line-height:1.35}
+ #filmstrip strong{font-size:14px;line-height:1.32}
+ .isStory .diarySpread{gap:26px}
+ .isStory .beatActions{justify-content:flex-start}
+ .isStory #upload,.isStory .startLog{padding-inline:8px}
+ .isStory .heroAct{gap:6px}
+ #spaces{flex-wrap:wrap}
+}
+@media(max-width:620px){
+ #toShowcase{order:4;margin:0;justify-content:center}
+ #showcaseBar{margin-top:13px;padding:7px 12px;font-size:12px;border-radius:12px;gap:6px}
+ #showcaseBar>div{display:grid;grid-template-columns:26px 1fr;gap:0 8px;line-height:1.4}
+ #showcaseBar>div>[data-i]{grid-row:span 2}
+ #showcaseBar>div>b{font-size:13px}
+ #showcaseBar a{font-size:13px}
+ .isStory .hello{display:grid;grid-template-columns:1fr 31%;gap:4px 2px;margin:20px 0}
+ .isStory .date{justify-content:start;grid-column:1;font-size:13px}
+ .isStory .date svg{width:16px;height:16px}
+ .isStory .stroll{order:0;grid-area:1/2/4/3}
+ .isStory h1{font-size:clamp(26px,8vw,42px);margin:4px 0}
+ #arrivalCount{font-size:13px;margin:0;grid-column:1/-1}
+ .isStory .heroAct{grid-column:1/-1;justify-content:start;gap:9px;margin-top:12px}
+ .isStory .heroAct button{min-height:44px;font-size:14px;padding-inline:12px}
+ .isStory .heroAct .icon{width:19px;height:19px}
+ .isStory .diarySpread{padding-top:14px}
+ #filmstrip button{padding:5px 2px}
+ #follow{gap:9px}
+}
+@media(max-width:385px){
+ #filmstrip strong{font-size:13px}
+ #filmstrip button{padding-inline:0}
+ #filmstrip{gap:6px}
+ #filmstrip small{font-size:11px}
+ .isStory .heroAct{gap:5px}
+ .isStory .heroAct button{padding-inline:9px;font-size:13px;gap:4px}
+ .isStory #upload .icon,.isStory .startLog .icon{width:16px}
+ #spaces button{padding-inline:10px}
+}
+@media(max-width:345px){.isStory .heroAct button:not(#lensStart) [data-i]{display:none}}
+@media(max-width:345px){#filmstrip strong{font-size:12px}}

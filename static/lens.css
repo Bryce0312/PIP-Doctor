@@ -1,0 +1,90 @@
+/* The phone shows a replay of a glasses prompt. The photograph is never cropped. */
+#lensReplay {
+  width:min(480px,calc(100vw - 24px));max-width:none;max-height:94dvh;
+  color:var(--deep);background:var(--sheet);padding:18px 24px 24px;
+  overflow:auto;overscroll-behavior:contain;scroll-padding-block:15px;
+}
+#lensTitle{display:flex;align-items:center;gap:10px;font:400 26px/1.18 var(--serif);letter-spacing:-.03em}
+#lensTitle svg{width:28px;height:28px}
+#lensReplay button{min-height:44px}
+#lensCancel{min-width:50px;font-size:14px}
+#lensMode,#lensEngine{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#lensBody{margin-top:16px}
+#lensBody .lensCopy{font-weight:500;margin:16px 0 10px}
+#lensBody [data-lens]{
+  width:100%;padding:13px 3px;justify-content:flex-start;gap:17px;
+  color:var(--deep);font-size:17px;font-weight:600;border-top:1px solid var(--line)
+}
+#lensBody [data-lens]:hover{background:#eff3eb}
+#lensBody [data-lens] img{width:86px;height:62px;object-fit:contain;border-radius:10px;background:#edf1ea}
+#lensBody [data-lens] svg{margin-inline-start:auto;width:19px}
+#lensReplay .lensView{
+  margin:0;display:flex;justify-content:center;padding:13px;border-radius:24px;
+  background:#1d3c30;position:relative;overflow:hidden;
+}
+#lensReplay .lensView img{display:block;max-width:100%;height:clamp(120px,27dvh,236px);object-fit:contain;border-radius:10px}
+#lensReplay .lensView::before,#lensReplay .lensView::after{
+  content:"";position:absolute;width:20px;height:20px;border:0 solid var(--lime);
+  pointer-events:none
+}
+#lensReplay .lensView::before{top:12px;left:12px;border-width:2px 0 0 2px;border-top-left-radius:13px}
+#lensReplay .lensView::after{bottom:12px;right:12px;border-width:0 2px 2px 0;border-bottom-right-radius:13px}
+#lensReplay .lensMeta,#lensReplay .lensActions{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px
+}
+#lensSwitch,#lensReplay #lensEdit:not(.primary){font-size:14px;gap:4px}
+#lensSwitch .icon{width:16px}
+#lensReply{margin-top:10px;overflow-wrap:anywhere}
+#lensReply .lensResult{display:block;font-size:clamp(21px,5.5vw,26px);line-height:1.24;letter-spacing:-.03em;margin-bottom:9px}
+#lensReply .lensReading{display:flex;align-items:center;gap:10px;min-height:62px}
+#lensReply .lensReading::before{content:"";width:11px;height:11px;border-radius:50%;background:#8cac29;flex:none}
+#lensReply .lensFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#lensReply .lensFields label:only-child{grid-column:1/-1}
+#lensReply label{margin:8px 0 0}
+#lensReply #lensError:not(:empty){font-size:14px;color:var(--warn);margin-top:8px}
+#lensReply input,#lensReply select{min-width:0;font-size:16px}
+#lensTiming{margin:12px 0 0;padding:0;border:0;min-width:0}
+#lensTiming legend{padding:0 0 5px;color:var(--muted);font-size:13px}
+#lensTiming button{background:#ecf0e7;color:var(--leaf);padding:0 11px;margin:0 5px 0 0;border-radius:16px;font-size:14px}
+#lensTiming [aria-pressed=true]{background:var(--leaf);color:white}
+@media(max-width:375px){#lensTiming button{font-size:13px;padding:0 7px;margin-right:3px}}
+@media(max-height:850px){#lensReplay:has(#lensTiming) .lensView img{height:clamp(96px,21dvh,178px)}}
+#lensReply .primary{font-size:15px;gap:7px;min-height:48px}
+#lensReply>.primary,#lensReply form>.primary,#lensReply .lensActions{margin-top:15px}
+#lensReply .lensActions button:not(.primary){padding:0 7px}
+#lensAfter:not(:empty){
+  margin-top:14px;border-top:1px solid var(--line);padding-top:6px;display:flex;
+  flex-wrap:wrap;align-items:center;gap:0 12px;font-size:14px
+}
+#lensAfter small,#lensAfter span{flex:1 1 130px;line-height:1.4}
+#lensAfter small{text-align:right}
+#lensDiscard,#lensDiscardOK,#lensWarning{color:var(--warn)}
+#lensWarning:not(:empty){margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+#lensReplay .lensMeta:has(b){margin-top:10px;font-size:14px}
+#reviewQueue{
+  margin:16px 0 0;background:#f6f1df;color:var(--deep);border-radius:18px;
+  padding:0 15px;font-size:14px;line-height:1.45
+}
+#reviewQueue button{
+  display:flex;justify-content:flex-start;width:100%;gap:12px;text-align:left;
+  min-height:46px;padding:12px 0;color:inherit;font-weight:450
+}
+#reviewQueue button>span{flex:1}
+#reviewQueue button b{margin-inline-end:12px;font-weight:650}
+#reviewQueue button span span{white-space:nowrap;display:inline-block}
+#reviewQueue button small{display:block;margin-top:1px;color:#686043}
+#reviewQueue button:hover,#reviewQueue summary:hover{color:var(--brand);text-decoration:underline}
+#reviewQueue .icon:first-child{width:26px;height:26px}
+#reviewQueue .icon:last-child{width:17px;height:17px}
+#reviewQueue details{border-top:1px solid #e4ddc6}
+#reviewQueue summary{padding:12px 0;cursor:pointer;min-height:44px;color:var(--brand)}
+#reviewQueue details button{border-top:1px solid #e4ddc6}
+@media(max-width:510px){
+  #lensReplay{margin:auto auto 0;width:100%;padding:14px 19px max(20px,env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+  #lensTitle{font-size:23px}
+  #lensReply .primary{font-size:14px;padding-inline:14px}
+}
+@media(max-height:650px){
+  #lensReplay .lensView img{height:116px}
+  #lensBody,#lensReply{margin-top:5px}
+}
